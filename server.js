@@ -21,50 +21,14 @@ app.get('/api/articles', (req,res) => {
 });
 
 app.post('/api/articles', (req, res) => {
-  try {
-    const { libelle, prixUnitaire, quantite } = req.body || {};
-
-    if (!libelle || prixUnitaire == null || quantite == null) {
-      return res.status(400).json({
-        message: "libelle, prixUnitaire et quantite sont obligatoires"
-      });
-    }
-
-    
-    if (typeof libelle !== "string") {
-      return res.status(400).json({ message: "libelle doit être une chaîne" });
-    }
-
-    if (typeof prixUnitaire !== "number" || prixUnitaire <= 0) {
-      return res.status(400).json({ message: "prixUnitaire doit être un nombre > 0" });
-    }
-
-    if (typeof quantite !== "number" || quantite < 0) {
-      return res.status(400).json({ message: "quantite doit être un nombre >= 0" });
-    }
-
-    
-    const newId = articles.length > 0
-      ? Math.max(...articles.map(a => a.id)) + 1
-      : 1;
-
-    const newArticle = {
-      id: newId,
-      libelle: libelle.trim(),
-      prixUnitaire,
-      quantite
-    };
-
-    articles.push(newArticle);
-
-    return res.status(201).json(newArticle);
-
-  } catch (error) {
-    console.error("Erreur POST /api/articles :", error);
-    return res.status(500).json({ message: "Erreur serveur" });
-  }
+  const newArticle = req.body;
+  articles.push(newArticle);
+  res.status(201).json({
+    message: "Un nouvel article ajoute avec succes",
+    article: newArticle
+  });
 });
 
 app.listen(PORT, () => {
-  console.log(`Serveur lancé sur http://localhost:${PORT}`);
+  console.log(`Notre serveur tourne sur http://localhost:${PORT}`);
 });
